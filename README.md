@@ -3,7 +3,7 @@
 
 This project is a multiplayer enabled game for classic chess as well as the variant called **Decision chess** which allows for simultaneous play. 
 
-The project is available at https://decisionchess.com
+The project **was** available at https://decisionchess.com but has since been taken offline.
 
 ![home](/images/home.jpg)
 
@@ -17,11 +17,7 @@ The full title is called "Joint-Decision Chess".
 
 ## Description
 
-See the dev-base branch if you wish to test the prototype version where the README is accurate and local testing can easily be performed with no connection or major setup and classic chess can be played.
-
-Otherwise, if you understand how to launch Django locally, you may try this branch, you will need a PostgreSQL database and Redis setup and to configure it in Django's settings as well as server connection details to the IRC server.
-
-If you wish to test a basic form of local multiplayer without Django try the dev-pygbag branch.
+If you understand how to launch Django locally, you may try this branch, you will need a PostgreSQL database and Redis setup and to configure it in Django's settings as well as server connection details to the IRC server or create your own.
 
 Currently the main gameplay features include:
 
@@ -51,7 +47,7 @@ Currently the main gameplay features include:
 
 ## Installation and Usage
 
-The site is public for testing but a local environment of just the game can easily be set up. However, to not abuse the servers the values for `host` and `lobby` in `pygbag_net.py` are not given. Contact the author for details, we give the setup details here regardless and they work for the AI and solo game without connection details. I do not detail how to setup a local Django site here for full local site deployment, just the game in browser.
+A local environment of just the game can easily be set up. However, to not abuse the servers the values for `host` and `lobby` in `pygbag_net.py` are not given. Contact the author for details, we give the setup details here regardless and they work for the AI and solo game without connection details. I do not detail how to setup a local Django site here for full local site deployment, just the game in browser.
 
 1. We recommend using a virtual environment to run the project and isolate dependencies. If you don't have `pipenv` installed, you can install it using pip:
 
@@ -74,26 +70,34 @@ The site is public for testing but a local environment of just the game can easi
    pipenv shell
    ```
 
-4. You can now run the application using Pygbag which should have been installed. This should be done from the `classical_chess/joint-decision-chess` folder for the live game, the `classical_chess/simple_ai` folder for the AI game, and `classical_chess/solo_play` for a game against yourself. (These are for the classic game similar folders exist in `decision_chess` for the variant with `basic` being the live game):
+4. Edit the configuration variable for production or development in main.py and network.py. 
 
-   ```bash
-   python -m pygbag main.py
+   ```python
+   production = True
+   local_debug = False
    ```
 
-   - This will allow your game to be available at localhost:8000.
+5. You can now run the application using Pygbag which should have been installed. This should be done from the `classical_chess/joint-decision-chess` folder for the live game, the `classical_chess/simple_ai` folder for the AI game, and `classical_chess/solo_play` for a game against yourself. (These are for the classic game, similar folders exist in `decision_chess` for the variant with `basic` being the live game):
 
-5. Edit the configuration variable for production or development in main.py and network.py. 
+   ```bash
+   python -m pygbag --can_close 1 main.py
+   ```
 
-5. The live game requires a game id to connect to the server in order to load, this is retrieved from the browser sessionStorage. Open a browser dev console and run the following before the ready button is clicked.
+   - This will allow your game to be available at localhost:8000 
+   - This isn't recommended in the next step but if you prefer, use the argument `--can_close 1` to not wait to click to start the game by auto loading.
+
+6. The live game requires a game id to connect to the server in order to load, this is retrieved from the browser sessionStorage. Open a browser dev console and run the following before the ready button is clicked.
 
    - `sessionStorage.setItem("current_game_id", "<non-0-number>")`.
    - If the game loads with a black screen simply reload the page. If an error box occurs then clear the site cache and re-run the above.
 
-6. For the live game repeat step 6 once the board is loaded on a new tab to open a second client as the opponent.
+7. For the live game repeat step 6 once the board is loaded on a new tab to open a second client as the opponent.
 
-7. Play a game!
+8. Play a game!
 
-8. To deactivate the virtual environment when you're finished, simply use the `exit` command or close the terminal.
+9. To deactivate the virtual environment when you're finished, simply use the `exit` command or close the terminal.
+
+Once development is done on the main files and the apk is built with the pygbag command move the apks into the html directory in the django files being sure to use production or development configs. The site can then be run with the standard `python manage.py runserver`.
 
 ## Contributing
 
