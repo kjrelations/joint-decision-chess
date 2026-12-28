@@ -84,7 +84,7 @@ A local environment of just the game can easily be set up. However, to not abuse
    ```
 
    - This will allow your game to be available at localhost:8000 
-   - This isn't recommended in the next step but if you prefer, use the argument `--can_close 1` to not wait to click to start the game by auto loading.
+   - This isn't recommended in the next step but if you prefer, use the argument `--can_close 1` to not wait to click to start the game by auto loading. This argument is recommended for building the main site.
 
 6. The live game requires a game id to connect to the server in order to load, this is retrieved from the browser sessionStorage. Open a browser dev console and run the following before the ready button is clicked.
 
@@ -98,6 +98,8 @@ A local environment of just the game can easily be set up. However, to not abuse
 9. To deactivate the virtual environment when you're finished, simply use the `exit` command or close the terminal.
 
 Once development is done on the main files and the apk is built with the pygbag command move the apks into the html directory in the django files being sure to use production or development configs. The site can then be run with the standard `python manage.py runserver`.
+
+Setup tables for lessons, lesson pages, blog posts, embedded games, and bot information is included in the setup_tables folder. Import these into Postgres before running.
 
 ## Contributing
 
